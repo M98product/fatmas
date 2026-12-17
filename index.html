@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FATMAS ($FATMAS) — The Christmas Meme Coin on Solana</title>
+  <meta name="description" content="Santa got the bags. FATMAS ($FATMAS) is the Christmas meme coin on Solana. Just a meme. Not financial advice." />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FATMAS ($FATMAS) — Santa got the bags" />
+  <meta property="og:description" content="The Christmas meme coin on Solana. Christmas hits different this year." />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FATMAS ($FATMAS) — Santa got the bags" />
+  <meta name="twitter:description" content="The Christmas meme coin on Solana." />
+  <meta name="twitter:image" content="/assets/og-image.jpg" />
+
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="/assets/fatmas-hero.webp" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- HEADER -->
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="#top" class="logo" aria-label="FATMAS home">
+        <img src="/assets/logo.png" alt="" width="40" height="40" />
+        <span data-config="name">FATMAS</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#top">Accueil</a>
+        <a href="#about">About</a>
+        <a href="#tokenomics">Tokenomics</a>
+        <a href="#buy" class="btn btn--gold btn--sm"><span>BUY $<span data-config="symbol">FATMAS</span></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__art">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <img src="/assets/fatmas-hero.webp"
+               srcset="/assets/fatmas-hero-512.webp 512w, /assets/fatmas-hero.webp 736w"
+               sizes="(max-width: 800px) 80vw, 460px"
+               alt="FATMAS, a yellow frog dressed as Santa carrying a bag full of gold coins"
+               width="736" height="736" fetchpriority="high" />
+        </div>
+        <div class="hero__text">
+          <p class="tag">🎅 The Christmas meme coin on <span data-config="network">Solana</span></p>
+          <h1>FATMAS<br /><span class="accent">IS COMING</span></h1>
+          <p class="lead">Santa got the bags. Christmas hits different this year.</p>
+          <div class="actions">
+            <a href="#buy" class="btn btn--gold"><span>BUY $<span data-config="symbol">FATMAS</span></span></a>
+            <a href="#community" class="btn btn--ghost" data-community>JOIN THE COMMUNITY</a>
+          </div>
+          <div class="ca-pill" data-ca-display>
+            <span class="ca-pill__label">CA</span>
+            <code data-ca-text>CA COMING SOON</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container about">
+        <h2>About <span class="accent">$<span data-config="symbol">FATMAS</span></span></h2>
+        <p class="about__text">
+          Santa came early this year. Forget presents, FATMAS is bringing the bags.
+          The Christmas meme coin on Solana.
+        </p>
+        <div class="about__cards">
+          <div class="card"><span class="card__icon">🎁</span><h3>No presents</h3><p>Just bags. Big, heavy, golden bags.</p></div>
+          <div class="card"><span class="card__icon">❄️</span><h3>Pure meme</h3><p>No roadmap to the moon. Only a sleigh.</p></div>
+          <div class="card"><span class="card__icon">⚡</span><h3>On Solana</h3><p>Fast enough to deliver before midnight.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOKENOMICS -->
+    <section class="section section--alt" id="tokenomics">
+      <div class="container">
+        <h2>Tokenomics</h2>
+        <dl class="tokenomics">
+          <div class="tk"><dt>Name</dt><dd data-config="name">FATMAS</dd></div>
+          <div class="tk"><dt>Symbol</dt><dd>$<span data-config="symbol">FATMAS</span></dd></div>
+          <div class="tk"><dt>Blockchain</dt><dd data-config="network">Solana</dd></div>
+          <div class="tk"><dt>Total Supply</dt><dd data-config="totalSupply">Coming soon</dd></div>
+          <div class="tk tk--wide"><dt>Contract Address</dt><dd><code data-ca-text>CA COMING SOON</code></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- BUY -->
+    <section class="section" id="buy">
+      <div class="container buy">
+        <h2>Buy <span class="accent">$<span data-config="symbol">FATMAS</span></span></h2>
+        <p class="buy__hint" data-buy-hint>Launching soon. Buy buttons unlock as soon as the official contract address is live.</p>
+
+        <div class="buy__ca">
+          <code data-ca-text>CA COMING SOON</code>
+          <button type="button" class="btn btn--light btn--sm" data-copy-ca disabled>COPY CONTRACT ADDRESS</button>
+        </div>
+
+        <div class="actions actions--center">
+          <a class="btn btn--gold is-disabled" data-buy="jupiter" aria-disabled="true" target="_blank" rel="noopener noreferrer">BUY ON JUPITER</a>
+          <a class="btn btn--red is-disabled" data-buy="raydium" aria-disabled="true" target="_blank" rel="noopener noreferrer">BUY ON RAYDIUM</a>
+        </div>
+        <p class="warn">Always check that the contract address matches the one shown here before buying.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="community">
+    <div class="container footer__inner">
+      <a href="#top" class="logo">
+        <img src="/assets/logo.png" alt="" width="40" height="40" loading="lazy" />
+        <span data-config="name">FATMAS</span>
+      </a>
+      <div class="socials">
+        <a class="btn btn--ghost btn--sm is-disabled" data-social="twitterUrl" aria-disabled="true" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a class="btn btn--ghost btn--sm is-disabled" data-social="telegramUrl" aria-disabled="true" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+      <p class="disclaimer">Just a meme. Not financial advice.</p>
+      <p class="copy">© <span data-year></span> <span data-config="name">FATMAS</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>
