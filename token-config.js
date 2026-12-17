@@ -14,13 +14,15 @@
  *  - jupiterUrl / raydiumUrl : liens d'achat.
  *      Laisse vide pour générer automatiquement le lien officiel
  *      Jupiter / Raydium à partir du contractAddress.
- *      Si tu mets un lien perso, il doit commencer par https://
+ *      Un lien perso doit commencer par https:// ET contenir le CA.
  *
  *  - totalSupply : texte libre, ex. "1,000,000,000".
  *      Vide -> "Coming soon".
  *
- *  - twitterUrl / telegramUrl / websiteUrl : liens https://
- *      Vide -> bouton désactivé ("Soon").
+ *  - twitterUrl : lien https:// vers le compte X.
+ *      Vide -> bouton X désactivé.
+ *
+ *  - websiteUrl : l'adresse finale du site (pour le SEO).
  */
 export const TOKEN_CONFIG = {
   name: "FATMAS",
@@ -35,6 +37,5 @@ export const TOKEN_CONFIG = {
   raydiumUrl: "",
 
   twitterUrl: "",
-  telegramUrl: "",
   websiteUrl: ""
 };

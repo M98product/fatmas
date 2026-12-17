@@ -112,36 +112,28 @@ function render() {
     el.classList.toggle("is-live", !!CA);
   });
 
-  // Copy button
+  // Copy buttons (hero chip + buy section)
   const copyBtn = $("[data-copy-ca]");
-  copyBtn.disabled = !CA;
-  copyBtn.addEventListener("click", copyCA);
-  const pill = $("[data-ca-display]");
-  if (CA) {
-    pill.classList.add("is-live");
-    pill.setAttribute("role", "button");
-    pill.setAttribute("tabindex", "0");
-    pill.title = "Click to copy";
-    pill.addEventListener("click", copyCA);
-    pill.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), copyCA()));
-  }
+  const chip = $("[data-ca-chip]");
+  [copyBtn, chip].forEach((b) => {
+    b.disabled = !CA;
+    b.addEventListener("click", copyCA);
+  });
+  if (CA) chip.title = "Copy contract address";
 
   // Buy buttons
   $$("[data-buy]").forEach((el) => setLink(el, buyLinks[el.dataset.buy]));
-  if (CA) $("[data-buy-hint]").textContent = "Pick your sleigh. Official contract address below.";
+  if (CA) $("[data-buy-hint]").textContent = "The bag is open. This is the only official contract address:";
 
-  // Socials
-  $$("[data-social]").forEach((el) => {
-    const url = safeHttpsUrl(cfg[el.dataset.social]);
-    setLink(el, url);
-    if (!url) el.textContent += " · Soon";
-  });
+  // X / Twitter
+  const xUrl = safeHttpsUrl(cfg.twitterUrl);
+  $$("[data-social]").forEach((el) => setLink(el, xUrl));
+  if (xUrl) $("[data-social-label]").textContent = "Follow on X";
 
-  // Join the community: Telegram first, then X, else scroll to footer
-  const community = safeHttpsUrl(cfg.telegramUrl) || safeHttpsUrl(cfg.twitterUrl);
+  // Join the community -> X, otherwise scroll to footer
   const joinBtn = $("[data-community]");
-  if (community) {
-    joinBtn.href = community;
+  if (xUrl) {
+    joinBtn.href = xUrl;
     joinBtn.target = "_blank";
     joinBtn.rel = "noopener noreferrer";
   }
@@ -183,13 +175,41 @@ async function copyCA() {
     document.execCommand("copy");
     ta.remove();
   }
-  toast("Contract address copied 🎅");
+  toast("Contract address copied");
+}
+
+/* ---------- Shake the bag ---------- */
+
+function initSanta() {
+  const santa = $("[data-santa]");
+  const layer = $("[data-coins]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  santa.addEventListener("click", () => {
+    santa.classList.remove("shake");
+    void santa.offsetWidth;
+    santa.classList.add("shake");
+    if (reduce) return;
+    const n = 14;
+    for (let i = 0; i < n; i++) {
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      c.setAttribute("class", "coin");
+      c.innerHTML = '<use href="#i-coin"/>';
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+      const dist = 120 + Math.random() * 160;
+      c.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+      c.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+      c.style.setProperty("--rot", `${(Math.random() - 0.5) * 720}deg`);
+      c.style.setProperty("--d", `${700 + Math.random() * 500}ms`);
+      layer.appendChild(c);
+      c.addEventListener("animationend", () => c.remove());
+    }
+  });
 }
 
 /* ---------- Mobile menu ---------- */
 
 function initMenu() {
-  const btn = $(".menu-toggle");
+  const btn = $(".burger");
   const nav = $("#nav");
   const close = () => {
     nav.classList.remove("open");
@@ -254,4 +274,5 @@ function initSnow() {
 
 render();
 initMenu();
+initSanta();
 initSnow();

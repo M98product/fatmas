@@ -7,11 +7,11 @@ Site one-page du memecoin Solana **FATMAS**. HTML / CSS / JavaScript pur, sans b
 ```
 index.html        Page unique (header, hero, about, tokenomics, buy, footer)
 styles.css        Styles + responsive
-main.js           Logique : lit token-config.js, valide le CA, active les boutons, neige
+main.js           Logique : lit token-config.js, valide le CA, active les boutons, neige, pièces
 token-config.js   ⭐ LE fichier à modifier après le lancement
 vercel.json       Config Vercel (cache, en-têtes)
 robots.txt        SEO
-assets/           Personnage, logo, favicon, image de partage (og-image.jpg)
+assets/           Personnage détouré, logo, favicon, image de partage, polices (fonts/)
 ```
 
 ## Modifier le CA après le lancement
@@ -23,7 +23,6 @@ assets/           Personnage, logo, favicon, image de partage (og-image.jpg)
    contractAddress: "TON_ADRESSE_SOLANA_ICI",
    totalSupply: "1,000,000,000",
    twitterUrl: "https://x.com/...",
-   telegramUrl: "https://t.me/...",
    ```
 
 3. Clique **Commit changes**. Vercel redéploie automatiquement en ~30 secondes.
@@ -44,7 +43,8 @@ Ce qui se passe alors tout seul :
 
 - Le CA est vérifié (base58, 32 octets = vraie clé publique Solana). Une adresse invalide n'est **jamais** affichée : le site reste en « CA COMING SOON » et une erreur apparaît dans la console du navigateur (F12).
 - CA vide → « CA COMING SOON », boutons copie et achat désactivés.
-- Liens sociaux vides → boutons grisés « Soon ».
+- `twitterUrl` vide → bouton X grisé ; rempli → « Follow on X » et « Join the community » mènent vers ton X.
+- Astuce : clique sur le personnage dans le hero, il secoue son sac et des pièces volent.
 
 ## Déployer sur Vercel
 

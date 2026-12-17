@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FATMAS ($FATMAS) — The Christmas Meme Coin on Solana</title>
   <meta name="description" content="Santa got the bags. FATMAS ($FATMAS) is the Christmas meme coin on Solana. Just a meme. Not financial advice." />
-  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="theme-color" content="#163a63" />
   <meta name="robots" content="index, follow" />
 
-  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="FATMAS ($FATMAS) — Santa got the bags" />
   <meta property="og:description" content="The Christmas meme coin on Solana. Christmas hits different this year." />
@@ -20,22 +19,57 @@
 
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="preload" as="image" href="/assets/fatmas-hero.webp" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/luckiest-guy-latin-400-normal.woff2" crossorigin />
+  <link rel="preload" as="image" href="/assets/fatmas-cutout.webp" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="module" src="/main.js"></script>
 </head>
 <body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-coin" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17" fill="#ffd21f" stroke="#000" stroke-width="3"/>
+      <circle cx="20" cy="20" r="11" fill="none" stroke="#e0a400" stroke-width="3"/>
+      <path d="M13 12 a10 10 0 0 1 9 -4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 64 64">
+      <path d="M22 18c-12 8-16 20-14 30 2 9 12 12 24 12s22-3 24-12c2-10-2-22-14-30z" fill="#c8894a" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M20 18c4-3 20-3 24 0" fill="none" stroke="#e3241b" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="24" cy="12" r="6" fill="#ffd21f" stroke="#000" stroke-width="3"/>
+      <circle cx="36" cy="9" r="6" fill="#ffd21f" stroke="#000" stroke-width="3"/>
+      <circle cx="42" cy="15" r="5" fill="#ffd21f" stroke="#000" stroke-width="3"/>
+    </symbol>
+    <symbol id="i-flake" viewBox="0 0 64 64">
+      <g stroke="#000" stroke-width="9" stroke-linecap="round"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/></g>
+      <g stroke="#fff" stroke-width="4.5" stroke-linecap="round"><path d="M32 6v52M9.5 19l45 26M9.5 45l45-26"/></g>
+      <g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M25 10l7 6 7-6M25 54l7-6 7 6"/></g>
+    </symbol>
+    <symbol id="i-sleigh" viewBox="0 0 64 64">
+      <path d="M8 46h44c6 0 8-4 8-8" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+      <path d="M12 22h30l4 10h8c0 6-4 10-10 10H18c-5 0-8-4-8-9z" fill="#e3241b" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M16 46v-4M44 46v-4" stroke="#000" stroke-width="3.5"/>
+      <path d="M14 30h28" stroke="#ffd21f" stroke-width="4"/>
+    </symbol>
+  </svg>
+
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <!-- HEADER -->
   <header class="header" id="top">
-    <div class="container header__inner">
-      <a href="#top" class="logo" aria-label="FATMAS home">
-        <img src="/assets/logo.png" alt="" width="40" height="40" />
+    <div class="wrap header__inner">
+      <a href="#top" class="brand" aria-label="FATMAS home">
+        <img src="/assets/logo.png" alt="" width="44" height="44" />
         <span data-config="name">FATMAS</span>
       </a>
 
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
 
@@ -43,7 +77,7 @@
         <a href="#top">Accueil</a>
         <a href="#about">About</a>
         <a href="#tokenomics">Tokenomics</a>
-        <a href="#buy" class="btn btn--gold btn--sm"><span>BUY $<span data-config="symbol">FATMAS</span></span></a>
+        <a href="#buy" class="sticker sticker--gold sticker--sm"><svg class="ico"><use href="#i-coin"/></svg><span>Buy $<span data-config="symbol">FATMAS</span></span></a>
       </nav>
     </div>
   </header>
@@ -51,94 +85,140 @@
   <main>
     <!-- HERO -->
     <section class="hero">
-      <div class="container hero__inner">
-        <div class="hero__art">
-          <div class="hero__glow" aria-hidden="true"></div>
-          <img src="/assets/fatmas-hero.webp"
-               srcset="/assets/fatmas-hero-512.webp 512w, /assets/fatmas-hero.webp 736w"
-               sizes="(max-width: 800px) 80vw, 460px"
-               alt="FATMAS, a yellow frog dressed as Santa carrying a bag full of gold coins"
-               width="736" height="736" fetchpriority="high" />
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <h1 class="wordmark" aria-label="FATMAS is coming">
+            <span class="wordmark__word" aria-hidden="true">
+              FATMAS
+              <svg class="wordmark__ice" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 18 Q20 0 45 10 Q70 -2 95 12 Q120 2 150 10 Q180 -2 210 12 Q240 0 270 10 Q300 -2 330 12 Q360 0 390 10 Q420 -2 450 12 Q480 0 510 10 Q540 -2 570 12 Q590 4 600 16 L600 26 L588 26 L584 52 L578 26 L520 28 L514 44 L508 28 L460 26 L452 62 L444 26 L380 28 L375 40 L370 28 L300 26 L292 58 L284 26 L222 28 L217 46 L212 28 L150 26 L143 60 L136 26 L82 28 L77 42 L72 28 L24 26 L18 50 L12 26 L0 26 Z"
+                      fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+              </svg>
+              <svg class="wordmark__hat" viewBox="0 0 120 110" aria-hidden="true">
+                <path d="M14 78 C20 34 52 6 88 12 C108 16 112 40 104 62 C96 46 84 38 70 42 C60 56 58 70 60 80 Z" fill="#e3241b" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M80 18 C92 16 98 28 92 36" fill="none" stroke="#a5140e" stroke-width="5" stroke-linecap="round"/>
+                <rect x="4" y="70" width="66" height="22" rx="11" fill="#fff" stroke="#000" stroke-width="5" transform="rotate(-6 37 81)"/>
+                <circle cx="104" cy="70" r="13" fill="#fff" stroke="#000" stroke-width="5"/>
+              </svg>
+            </span>
+            <span class="ribbon" aria-hidden="true"><span>is coming</span></span>
+          </h1>
+          <p class="hero__lead">Santa got the bags. Christmas hits different this year.</p>
+          <div class="cta-row">
+            <a href="#buy" class="sticker sticker--gold"><svg class="ico"><use href="#i-coin"/></svg><span>Buy $<span data-config="symbol">FATMAS</span></span></a>
+            <a href="#community" class="sticker sticker--white" data-community><svg class="ico"><use href="#i-x"/></svg><span>Join the community</span></a>
+          </div>
+          <button type="button" class="ca-chip" data-ca-chip disabled>
+            <span class="ca-chip__tag">CA</span>
+            <span class="ca-chip__val" data-ca-text>CA COMING SOON</span>
+            <svg class="ca-chip__copy"><use href="#i-copy"/></svg>
+          </button>
         </div>
-        <div class="hero__text">
-          <p class="tag">🎅 The Christmas meme coin on <span data-config="network">Solana</span></p>
-          <h1>FATMAS<br /><span class="accent">IS COMING</span></h1>
-          <p class="lead">Santa got the bags. Christmas hits different this year.</p>
-          <div class="actions">
-            <a href="#buy" class="btn btn--gold"><span>BUY $<span data-config="symbol">FATMAS</span></span></a>
-            <a href="#community" class="btn btn--ghost" data-community>JOIN THE COMMUNITY</a>
-          </div>
-          <div class="ca-pill" data-ca-display>
-            <span class="ca-pill__label">CA</span>
-            <code data-ca-text>CA COMING SOON</code>
-          </div>
+
+        <div class="hero__art">
+          <button type="button" class="santa" data-santa aria-label="Shake the bag">
+            <img src="/assets/fatmas-cutout.webp" alt="FATMAS, a yellow frog dressed as Santa carrying a bag full of gold coins" width="401" height="504" fetchpriority="high" />
+          </button>
+          <p class="santa__hint">Tap Fatmas to shake the bag</p>
+          <div class="coin-layer" data-coins aria-hidden="true"></div>
         </div>
       </div>
+
+      <svg class="hills" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 80 C180 20 360 30 520 70 C700 115 860 40 1040 50 C1220 60 1340 100 1440 80 V170 H0 Z" fill="#fff" stroke="#000" stroke-width="5"/>
+        <path d="M120 120 C300 95 420 130 560 122 M820 110 C960 92 1120 120 1300 108" fill="none" stroke="#b9d8f5" stroke-width="16" stroke-linecap="round"/>
+      </svg>
     </section>
 
+    <!-- CANDY CANE TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>$FATMAS</span><span>Santa got the bags</span><span>$FATMAS</span><span>Fat Christmas on Solana</span><span>$FATMAS</span><span>Santa got the bags</span><span>$FATMAS</span><span>Fat Christmas on Solana</span>
+        <span>$FATMAS</span><span>Santa got the bags</span><span>$FATMAS</span><span>Fat Christmas on Solana</span><span>$FATMAS</span><span>Santa got the bags</span><span>$FATMAS</span><span>Fat Christmas on Solana</span>
+      </div>
+    </div>
+
     <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="container about">
-        <h2>About <span class="accent">$<span data-config="symbol">FATMAS</span></span></h2>
-        <p class="about__text">
-          Santa came early this year. Forget presents, FATMAS is bringing the bags.
-          The Christmas meme coin on Solana.
-        </p>
-        <div class="about__cards">
-          <div class="card"><span class="card__icon">🎁</span><h3>No presents</h3><p>Just bags. Big, heavy, golden bags.</p></div>
-          <div class="card"><span class="card__icon">❄️</span><h3>Pure meme</h3><p>No roadmap to the moon. Only a sleigh.</p></div>
-          <div class="card"><span class="card__icon">⚡</span><h3>On Solana</h3><p>Fast enough to deliver before midnight.</p></div>
+    <section class="block about" id="about">
+      <div class="wrap">
+        <h2 class="title">About</h2>
+        <div class="about__scene">
+          <div class="bubble">
+            <p>Santa came early this year. Forget presents, FATMAS is bringing the bags. The Christmas meme coin on Solana.</p>
+          </div>
+          <img class="about__face" src="/assets/logo.png" alt="" width="128" height="128" loading="lazy" />
         </div>
+        <ul class="perks">
+          <li class="perk"><svg><use href="#i-bag"/></svg><strong>No presents</strong><span>Only bags. Heavy, golden bags.</span></li>
+          <li class="perk"><svg><use href="#i-flake"/></svg><strong>Pure meme</strong><span>No roadmap. No promises. Just Christmas.</span></li>
+          <li class="perk"><svg><use href="#i-sleigh"/></svg><strong>Solana sleigh</strong><span>Fast, cheap, delivered before midnight.</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- TOKENOMICS -->
-    <section class="section section--alt" id="tokenomics">
-      <div class="container">
-        <h2>Tokenomics</h2>
-        <dl class="tokenomics">
-          <div class="tk"><dt>Name</dt><dd data-config="name">FATMAS</dd></div>
-          <div class="tk"><dt>Symbol</dt><dd>$<span data-config="symbol">FATMAS</span></dd></div>
-          <div class="tk"><dt>Blockchain</dt><dd data-config="network">Solana</dd></div>
-          <div class="tk"><dt>Total Supply</dt><dd data-config="totalSupply">Coming soon</dd></div>
-          <div class="tk tk--wide"><dt>Contract Address</dt><dd><code data-ca-text>CA COMING SOON</code></dd></div>
-        </dl>
+    <section class="block tokenomics" id="tokenomics">
+      <div class="wrap">
+        <h2 class="title">Tokenomics</h2>
+        <div class="tags">
+          <div class="tag"><div class="tag__body"><span class="tag__k">Name</span><strong class="tag__v" data-config="name">FATMAS</strong></div></div>
+          <div class="tag"><div class="tag__body"><span class="tag__k">Symbol</span><strong class="tag__v">$<span data-config="symbol">FATMAS</span></strong></div></div>
+          <div class="tag"><div class="tag__body"><span class="tag__k">Blockchain</span><strong class="tag__v" data-config="network">Solana</strong></div></div>
+          <div class="tag"><div class="tag__body"><span class="tag__k">Total supply</span><strong class="tag__v" data-config="totalSupply">Coming soon</strong></div></div>
+        </div>
+        <div class="ca-card">
+          <span class="ca-card__label">Contract address</span>
+          <code data-ca-text>CA COMING SOON</code>
+        </div>
       </div>
     </section>
 
     <!-- BUY -->
-    <section class="section" id="buy">
-      <div class="container buy">
-        <h2>Buy <span class="accent">$<span data-config="symbol">FATMAS</span></span></h2>
-        <p class="buy__hint" data-buy-hint>Launching soon. Buy buttons unlock as soon as the official contract address is live.</p>
+    <section class="block buy" id="buy">
+      <div class="wrap">
+        <h2 class="title">Buy $<span data-config="symbol">FATMAS</span></h2>
 
-        <div class="buy__ca">
-          <code data-ca-text>CA COMING SOON</code>
-          <button type="button" class="btn btn--light btn--sm" data-copy-ca disabled>COPY CONTRACT ADDRESS</button>
+        <div class="present">
+          <div class="present__lid" aria-hidden="true"><span class="present__knot"></span></div>
+          <div class="present__box">
+            <p class="present__status" data-buy-hint>The bag is still tied. Buying opens as soon as the official contract address is live.</p>
+            <code class="present__ca" data-ca-text>CA COMING SOON</code>
+            <button type="button" class="sticker sticker--white sticker--sm" data-copy-ca disabled>
+              <svg class="ico"><use href="#i-copy"/></svg><span>Copy contract address</span>
+            </button>
+          </div>
         </div>
 
-        <div class="actions actions--center">
-          <a class="btn btn--gold is-disabled" data-buy="jupiter" aria-disabled="true" target="_blank" rel="noopener noreferrer">BUY ON JUPITER</a>
-          <a class="btn btn--red is-disabled" data-buy="raydium" aria-disabled="true" target="_blank" rel="noopener noreferrer">BUY ON RAYDIUM</a>
+        <div class="cta-row cta-row--center">
+          <a class="sticker sticker--gold is-disabled" data-buy="jupiter" aria-disabled="true" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-coin"/></svg><span>Buy on Jupiter</span></a>
+          <a class="sticker sticker--red is-disabled" data-buy="raydium" aria-disabled="true" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-coin"/></svg><span>Buy on Raydium</span></a>
         </div>
-        <p class="warn">Always check that the contract address matches the one shown here before buying.</p>
+
+        <ol class="steps">
+          <li><strong>Get a wallet</strong><span>Install <a href="https://phantom.com" target="_blank" rel="noopener noreferrer">Phantom</a> or any Solana wallet.</span></li>
+          <li><strong>Load some SOL</strong><span>Buy SOL on an exchange and send it to your wallet.</span></li>
+          <li><strong>Swap for $FATMAS</strong><span>Hit Jupiter or Raydium above and check the CA matches this page.</span></li>
+        </ol>
       </div>
     </section>
   </main>
 
   <!-- FOOTER -->
   <footer class="footer" id="community">
-    <div class="container footer__inner">
-      <a href="#top" class="logo">
-        <img src="/assets/logo.png" alt="" width="40" height="40" loading="lazy" />
-        <span data-config="name">FATMAS</span>
-      </a>
-      <div class="socials">
-        <a class="btn btn--ghost btn--sm is-disabled" data-social="twitterUrl" aria-disabled="true" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-        <a class="btn btn--ghost btn--sm is-disabled" data-social="telegramUrl" aria-disabled="true" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <svg class="footer__hills" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 50 C200 10 420 70 640 40 C860 10 1100 60 1440 30 V90 H0 Z" fill="#fff"/>
+      <path d="M0 50 C200 10 420 70 640 40 C860 10 1100 60 1440 30" fill="none" stroke="#000" stroke-width="5"/>
+    </svg>
+    <div class="footer__body">
+      <div class="wrap footer__inner">
+        <a href="#top" class="brand brand--dark">
+          <img src="/assets/logo.png" alt="" width="44" height="44" loading="lazy" />
+          <span data-config="name">FATMAS</span>
+        </a>
+        <a class="sticker sticker--black sticker--sm is-disabled" data-social="twitterUrl" aria-disabled="true" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-x"/></svg><span data-social-label>X coming soon</span></a>
+        <p class="footer__nfa">Just a meme. Not financial advice.</p>
+        <p class="footer__copy">© <span data-year></span> <span data-config="name">FATMAS</span></p>
       </div>
-      <p class="disclaimer">Just a meme. Not financial advice.</p>
-      <p class="copy">© <span data-year></span> <span data-config="name">FATMAS</span>. All rights reserved.</p>
     </div>
   </footer>
 
