@@ -36,6 +36,6 @@ export const TOKEN_CONFIG = {
   jupiterUrl: "",
   raydiumUrl: "",
 
-  twitterUrl: "",
+  twitterUrl: "https://x.com/Fatmassvo",
   websiteUrl: ""
 };
