@@ -29,7 +29,7 @@ export const TOKEN_CONFIG = {
   symbol: "FATMAS",
   network: "Solana",
 
-  contractAddress: "",
+  contractAddress: "FnjB6cJmbH5mJwj9yszrSMK7jpSji6vJnJv5dyjEcXBg",
 
   totalSupply: "",
 
